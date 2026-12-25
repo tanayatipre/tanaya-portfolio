@@ -1,0 +1,351 @@
+{
+  "name": "Tanaya Tipre",
+  "tagline": "I build AI you can trust in the real world.",
+  "about": "I'm Tanaya, a data and AI practitioner with a background in Mathematics and a Master's in Data Science & Big Data Analytics. I enjoy working across machine learning, GenAI, and data engineering, turning ideas and unstructured data into practical systems. My focus is on building useful, dependable AI solutions and understanding how they perform in real-world workflows.",
+  "links": {
+    "GitHub": "https://github.com/tanayatipre/",
+    "LinkedIn": "https://www.linkedin.com/in/tanaya-tipre-035a56215/",
+    "Medium": "https://medium.com/@tanayatipre"
+  },
+  "jobs": [
+    {
+      "role": "Software Engineer",
+      "company": "Capgemini Technology Services India Limited",
+      "dates": "October 2025 – Present",
+      "bullets": [
+        "Developed SignalOps, an AI-powered incident communication orchestration system using ServiceNow and AWS Bedrock to monitor P1/P2 incidents, generate contextual status updates, and automate stakeholder notifications.",
+        "Integrated governed stakeholder mappings and scheduled monitoring workflows (15-minute P1 / 30-minute P2 cycles), reducing incident communication time from 10 minutes to under 1 minute.",
+        "Validated LLM-extracted insurance underwriting data in Palantir Foundry against ground truth, performing field-level discrepancy analysis and improving Casualty line-of-business extraction accuracy from 82% to 88%."
+      ],
+      "tags": [
+        "ServiceNow",
+        "AWS Bedrock",
+        "Palantir Foundry"
+      ]
+    },
+    {
+      "role": "Software Product Development GenAI Intern",
+      "company": "Kagni Commerce LLP",
+      "dates": "January 2025 – July 2025",
+      "bullets": [
+        "Built an Agentic Conversational FAQ Assistant using FAISS, AWS Bedrock AgentCore Memory, LangGraph and Streamlit over a Jio knowledge base.",
+        "Built a clinical trial protocol document generation system for diabetes (Phase 1 and Phase 2 trials), implementing RAG, fine-tuning models and optimizing GenAI workflows."
+      ],
+      "tags": [
+        "Agentic AI",
+        "RAG",
+        "Fine-tuning"
+      ]
+    },
+    {
+      "role": "AI Data Specialist – Freelancer",
+      "company": "Scale AI",
+      "dates": "November 2023 – September 2025",
+      "bullets": [
+        "Contributed 1,000+ hours across 25+ AI training projects, designing complex prompts, developing evaluation rubrics, and creating golden responses to assess LLM reasoning, factual accuracy, and instruction-following.",
+        "Conducted comparative evaluations of Claude and Grok models, identifying reasoning and coding failures, assessing tool usage, and producing validated response rewrites."
+      ],
+      "tags": [
+        "Prompt Engineering",
+        "LLM evaluation"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "finlakehouse",
+      "title": "FinLakehouse: AWS Iceberg Data Platform & Filing Extraction Pipeline",
+      "year": "2026",
+      "url": "https://github.com/tanayatipre/FinLakehouse",
+      "summary": "A lakehouse on AWS that turns market data and SEC filings into validated warehouse tables.",
+      "tags": [
+        "AWS",
+        "Apache Iceberg",
+        "Airflow",
+        "dbt",
+        "FastAPI",
+        "Terraform"
+      ],
+      "diagram": [
+        [
+          "Bronze",
+          "Raw records"
+        ],
+        [
+          "Silver",
+          "Validated data"
+        ],
+        [
+          "Gold",
+          "Warehouse tables"
+        ]
+      ],
+      "sections": {
+        "Problem": [
+          "Market records and SEC filings arrive in different formats. The pipeline needs to turn both into tables while keeping malformed records out of the results."
+        ],
+        "Approach": [
+          "Architected a Medallion lakehouse on AWS (S3 + Apache Iceberg) ingesting 10M+ market and SEC XBRL records via containerized Airflow DAGs with idempotent backfills and a quarantine path for malformed records."
+        ],
+        "Architecture": [
+          "Bronze holds the original inputs. Silver holds records after validation. Gold organizes the data into tables for analysis."
+        ],
+        "Implementation": [
+          "Built an async FastAPI + Pydantic extraction worker with Presidio PII masking and confidence-based model routing to convert unstructured 10-K filings into validated warehouse tables, cutting inference cost by 20% at 89% field-level F1.",
+          "Automated infrastructure with Terraform and wired GitHub Actions CI/CD to run PySpark unit tests, dbt tests, and a 100+ case pytest eval regression suite on every pull request."
+        ],
+        "Results": [
+          "Modeled a Gold Star Schema in dbt (including SCD Type 2 company snapshots) with 25+ automated data quality tests, and reduced Athena scan volume by 35% via Iceberg partitioning and file compaction."
+        ]
+      }
+    },
+    {
+      "slug": "faq-assistant",
+      "title": "Agentic Conversational FAQ Assistant",
+      "year": "",
+      "url": "https://github.com/tanayatipre/Agentcore-Project",
+      "summary": "An end-to-end assistant that answers FAQ questions while remembering the conversation.",
+      "tags": [
+        "AWS Bedrock AgentCore",
+        "LangGraph",
+        "FAISS",
+        "Streamlit"
+      ],
+      "diagram": [
+        [
+          "Streamlit",
+          "Question"
+        ],
+        [
+          "LangGraph",
+          "Tool selection"
+        ],
+        [
+          "FAISS",
+          "FAQ search"
+        ]
+      ],
+      "branch": [
+        "AgentCore Memory",
+        "Actor + session"
+      ],
+      "sections": {
+        "Problem": [
+          "A follow-up question can depend on a previous answer. How can the assistant keep that context without sending the entire chat with each request or mixing conversations across sessions?"
+        ],
+        "Approach": [
+          "The assistant separates what it knows about Jio from what it remembers about a conversation. FAISS searches a knowledge base prepared from Jio’s official website. The design allows a different dataset to be indexed without changing the language model."
+        ],
+        "Architecture": [
+          "Streamlit sends the prompt with an actor ID and a thread ID. AgentCore Memory uses this pair to identify the conversation. LangGraph selects tools based on retrieval results."
+        ],
+        "Implementation": [
+          "The runtime saves conversation state and can clear memory for a specific actor and thread. The Streamlit interface lets me test follow-up questions across multiple turns."
+        ],
+        "Lessons": [
+          "The two identifiers serve different purposes. The actor identifies the person, and the thread distinguishes separate conversations for that person. Both are needed when looking up or clearing a session."
+        ]
+      }
+    },
+    {
+      "slug": "air-quality",
+      "title": "End-to-End Air Quality Index Prediction using MLOps",
+      "year": "",
+      "url": "https://github.com/tanayatipre/End-to-End-Air-Quality-Index-Prediction-using-MLOps",
+      "summary": "A machine learning lifecycle project covering data processing, training, MLflow experiment tracking and deployment.",
+      "tags": [
+        "Python",
+        "Machine Learning",
+        "MLflow"
+      ],
+      "diagram": [
+        [
+          "Input",
+          "Air quality data"
+        ],
+        [
+          "Training",
+          "CatBoost"
+        ],
+        [
+          "Prediction",
+          "AQI + category"
+        ]
+      ],
+      "branch": [
+        "MLflow",
+        "Runs + artifacts"
+      ],
+      "sections": {
+        "Problem": [
+          "An air quality prediction depends on how raw pollutant readings and dates are transformed. The prediction service needs to apply the same transformations used during training."
+        ],
+        "Approach": [
+          "The pipeline ingests, validates and transforms data before training a CatBoost regressor. Evaluation records root mean squared error, mean absolute error and R² in MLflow."
+        ],
+        "Architecture": [
+          "The training pipeline saves both the model and the fitted preprocessor as MLflow artifacts. The prediction pipeline loads them together."
+        ],
+        "Implementation": [
+          "The application checks dates and pollutant ranges, prepares the date features and puts the columns in training order. It returns the predicted AQI and its air quality category. A GitHub Actions workflow defines the Docker build and deployment steps."
+        ],
+        "Lessons": [
+          "Saving the fitted preprocessor alongside the model lets the prediction service reuse the transformations learned during training."
+        ]
+      }
+    }
+  ],
+  "degrees": [
+    [
+      "M.Sc. Data Science & Big Data Analytics",
+      "MIT World Peace University, Pune",
+      "2023 – 2025",
+      "9.11 / 10"
+    ],
+    [
+      "B.Sc. Mathematics",
+      "Fergusson College, Pune",
+      "2020 – 2023",
+      "8.85 / 10"
+    ]
+  ],
+  "skills": [
+    [
+      "Programming",
+      [
+        "Python",
+        "SQL",
+        "R"
+      ]
+    ],
+    [
+      "AI and ML",
+      [
+        "Machine Learning",
+        "Deep Learning",
+        "NLP",
+        "LLMs",
+        "PyTorch",
+        "MLflow"
+      ]
+    ],
+    [
+      "GenAI",
+      [
+        "RAG",
+        "Agentic AI",
+        "Prompt Engineering",
+        "LangChain",
+        "LangGraph",
+        "Vector Databases",
+        "FAISS",
+        "AWS Bedrock"
+      ]
+    ],
+    [
+      "Data engineering",
+      [
+        "PySpark",
+        "Airflow",
+        "Iceberg",
+        "dbt",
+        "Athena",
+        "DBMS",
+        "MySQL",
+        "Palantir Foundry"
+      ]
+    ],
+    [
+      "Cloud and development",
+      [
+        "AWS",
+        "S3",
+        "GCP",
+        "Docker",
+        "Terraform",
+        "Git",
+        "GitHub Actions",
+        "CI/CD",
+        "Linux"
+      ]
+    ],
+    [
+      "APIs and tools",
+      [
+        "APIs",
+        "FastAPI",
+        "Pydantic",
+        "Presidio",
+        "Streamlit",
+        "ServiceNow"
+      ]
+    ]
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Data Engineer – Associate (DEA-C01)",
+      "issuer": "AWS",
+      "image": null,
+      "verificationUrl": null
+    },
+    {
+      "name": "AWS Certified Cloud Practitioner (CLF-C02)",
+      "issuer": "AWS",
+      "image": null,
+      "verificationUrl": null
+    },
+    {
+      "name": "Claude Certified Architect – Foundations (CCAR-F)",
+      "issuer": "Anthropic",
+      "image": null,
+      "verificationUrl": null
+    },
+    {
+      "name": "Claude Certified Developer – Foundations (CCDV-F)",
+      "issuer": "Anthropic",
+      "image": null,
+      "verificationUrl": null
+    },
+    {
+      "name": "Claude Certified Associate – Foundations (CCAO-F)",
+      "issuer": "Anthropic",
+      "image": null,
+      "verificationUrl": null
+    },
+    {
+      "name": "Google Cloud Associate Cloud Engineer",
+      "issuer": "Google Cloud",
+      "image": null,
+      "verificationUrl": null
+    }
+  ],
+  "blogs": [
+    [
+      "Mastering Data Visualization in Machine Learning",
+      "5",
+      "Techniques for presenting complex data clearly.",
+      "https://medium.com/python-in-plain-english/mastering-data-visualization-in-machine-learning-60e7535071bd"
+    ],
+    [
+      "The Curse of Dimensionality",
+      "5",
+      "What it is and practical ways to reduce its effects.",
+      "https://medium.com/@tanayatipre/the-curse-of-dimensionality-a32b86ef4488"
+    ],
+    [
+      "Types of Boosting Algorithms in Machine Learning",
+      "6",
+      "AdaBoost, GBM, XGBoost and more.",
+      "https://medium.com/@tanayatipre/types-of-boosting-algorithms-in-machine-learning-6428e75f64f5"
+    ]
+  ],
+  "contact": {
+    "heading": "Let's build something",
+    "copy": "Open to collaborations for projects, brainstorming ideas and exploring new ventures. Feel free to reach out!",
+    "availability": "Open to full-time AI/ML roles",
+    "location": "Pune, India",
+    "phone": "+91 95612 76750",
+    "email": "tanayatipre01@gmail.com"
+  },
+  "description": "Tanaya Tipre’s AI and machine learning portfolio. Explore her work in GenAI, data engineering and MLOps, from conversational memory to financial data pipelines."
+}
