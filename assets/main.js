@@ -1,5 +1,11 @@
 document.documentElement.classList.add('js');
-document.querySelector('#year').textContent = new Date().getFullYear();
+const today = new Date();
+for (const node of document.querySelectorAll('[data-end=""]')) {
+  const [year, month] = node.dataset.start.split('-').map(Number);
+  const months = (today.getFullYear()-year)*12 + today.getMonth() + 2 - month;
+  node.textContent = [[Math.floor(months/12),'yr'], [months%12,'mo']]
+    .filter(([count]) => count).map(([n, unit]) => n+' '+unit+(n>1?'s':'')).join(' ');
+}
 const menu = document.querySelector('button[aria-controls="nav"]');
 const nav = document.getElementById('nav');
 const narrow = matchMedia('(max-width:800px)');
@@ -39,69 +45,55 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion:no-p
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const typed = document.getElementById('typed');
-if (typed) {
+if (typed && !motion.matches) {
   const title = typed.textContent;
-  const pause = document.createElement('button');
-  pause.type = 'button';
-  pause.className = 'pause';
-  typed.after(pause);
-  let timer;
-  let paused = false;
-
-  function type(index, direction) {
-    typed.textContent = title.slice(0, index);
-    const complete = index === title.length;
-    const step = complete ? -1 : index === 0 ? 1 : direction;
-    const delay = complete ? 1100 : step === 1 ? 80 : 30;
-    timer = setTimeout(() => type(index + step, step), delay);
+  let count = 0;
+  function type() {
+    count = motion.matches ? title.length : count + 1;
+    typed.textContent = title.slice(0, count);
+    typed.classList.toggle('active', count < title.length);
+    if (count < title.length) setTimeout(type, 80);
   }
-
-  function updateTyping() {
-    clearTimeout(timer);
-    pause.hidden = motion.matches;
-    const label = paused ? 'Resume typing animation' : 'Pause typing animation';
-    pause.setAttribute('aria-label', label);
-    pause.title = label;
-    pause.classList.toggle('stopped', paused);
-    typed.classList.toggle('active', !paused && !motion.matches);
-    if (paused || motion.matches || document.hidden) typed.textContent = title;
-    else type(1, 1);
-  }
-  pause.addEventListener('click', () => { paused = !paused; updateTyping(); });
-  motion.addEventListener('change', updateTyping);
-  document.addEventListener('visibilitychange', updateTyping);
-  updateTyping();
+  type();
 }
 
 const gallery = document.getElementById('gallery');
 if (gallery) {
-  const [previous, next] = document.querySelectorAll('.gallery-controls button');
   const viewer = document.getElementById('viewer');
-  function updateControls() {
-    previous.disabled = gallery.scrollLeft <= 2;
-    next.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
-  }
-  function move(direction) {
-    const step = gallery.children[1].offsetLeft - gallery.children[0].offsetLeft;
-    gallery.scrollBy({left:step * direction, behavior:motion.matches ? 'instant' : 'smooth'});
-  }
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  gallery.addEventListener('scroll', updateControls, {passive:true});
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(updateControls).observe(gallery);
-  } else {
-    window.addEventListener('resize', updateControls);
-    window.addEventListener('load', updateControls);
-  }
-  gallery.addEventListener('keydown', event => {
-    if (event.target !== gallery) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      move(event.key === 'ArrowLeft' ? -1 : 1);
+  let start, origin, dragged = false;
+  gallery.addEventListener('pointerdown', event => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    start = event.clientX;
+    origin = gallery.scrollLeft;
+  });
+  gallery.addEventListener('dragstart', event => event.preventDefault());
+  gallery.addEventListener('pointermove', event => {
+    if (start == null || !event.buttons) return;
+    if (Math.abs(start-event.clientX) > 5) {
+      dragged = true;
+      gallery.setPointerCapture(event.pointerId);
+      gallery.classList.add('dragging');
     }
+    if (dragged) gallery.scrollLeft = origin + start - event.clientX;
+  });
+  function release() {
+    start = null;
+    gallery.classList.remove('dragging');
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  gallery.addEventListener('keydown', event => {
+    dragged = false;
+    if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    const links = [...gallery.querySelectorAll('a')];
+    if (links.includes(event.target)) links[links.indexOf(event.target)+step]?.focus();
+    else gallery.scrollBy({left:step*(gallery.children[1].offsetLeft-gallery.children[0].offsetLeft), behavior:motion.matches?'instant':'smooth'});
   });
   gallery.addEventListener('click', event => {
+    if (dragged) { event.preventDefault(); return; }
     const link = event.target.closest('.preview');
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
     event.preventDefault();

@@ -17,13 +17,13 @@ Open [the local preview](http://localhost:8000/) or open `dist/index.html` direc
 
 - Edit `content.json` to update the portfolio. Rebuild after each change.
 - Each certificate needs an `image` path under `assets/certificates/`. A `null` value for `verificationUrl` opens the image in the built-in viewer. An HTTPS verification URL opens the issuer’s page instead.
-- Project images and campus photos live in `assets/images/`. Project titles open the corresponding case studies. The typing animation uses `subtitle` and respects reduced motion.
+- Project images and campus photos live in `assets/images/`. Project titles open the corresponding GitHub repositories. The typing animation uses `subtitle` and respects reduced motion.
 - The light and dark palettes are in `assets/style.css`. The theme follows the system until the visitor chooses a preference. The build embeds `theme.js` in each page so the saved theme applies before rendering.
 - Templates and diagrams live in `build.py`. Mobile navigation and optional animations live in `assets/main.js`. Font files and their licenses are in `assets/fonts/`.
 
 ## Artwork
 
-The project images, campus photographs, original T mark and certificates were supplied by Tanaya. Certificate images include the verification information printed on the originals.
+The project images, campus photographs, original favicon and certificates were supplied by Tanaya. Certificate images include the verification information printed on the originals.
 
 The icon files come from [Devicon](https://devicon.dev/), [Simple Icons](https://simpleicons.org/), [SVG Logos](https://github.com/gilbarbara/logos), [Apache Iceberg](https://iceberg.apache.org/), [ServiceNow](https://github.com/ServiceNow) and [Capgemini](https://www.capgemini.com/). Trademarks belong to their respective owners. The Devicon and Simple Icons license files are in `assets/icons/`.
 

@@ -35,9 +35,6 @@ def svg(body, box='0 0 24 24', cls='icon'):
 arrow = svg('<path d="M5 19 19 5M6 5h13v13"/>')
 down = svg('<path d="M12 3v18m-7-7 7 7 7-7"/>')
 right = svg('<path d="M3 12h18M14 5l7 7-7 7"/>')
-star = svg('<path fill="currentColor" d="M24 0c1.5 17 5 22 24 24-19 2-22.5 7-24 24C22 31 18 26 0 24 18 22 22 17 24 0Z"/>','0 0 48 48','star')
-logo = '<img class="logo" src="assets/images/t.webp" width="36" height="36" alt="">'
-
 def picture(src, alt, size=(32, 32)):
     if not (ROOT / src).is_file():
         raise ValueError(f'Missing site asset {src}')
@@ -63,7 +60,6 @@ def navigation(home):
     return f"""
     <a class="skip" href="#main">Skip to content</a>
     <header><div class="wrap bar">
-      <a class="brand" href="{prefix}#top" aria-label="Tanaya Tipre home">{logo}</a>
       <nav id="nav" aria-label="Main">{nav}</nav>
       <div class="controls">
         <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">{moon}{sun}</button>
@@ -74,7 +70,11 @@ def navigation(home):
 
 
 def socials():
-    return ''.join(external(links[k], k) for k in ('GitHub', 'LinkedIn'))
+    items = []
+    for site in ('LinkedIn', 'GitHub', 'Kaggle', 'Medium', 'HackerRank'):
+        icon = picture('assets/icons/' + site.lower() + '.svg', site)
+        items.append(f'<a href="{esc(links[site])}" target="_blank" rel="noopener noreferrer" title="{site}">{icon}</a>')
+    return '<div class="socials">' + ''.join(items) + '</div>'
 
 
 def document(title, description, body, slug=''):
@@ -101,6 +101,7 @@ def document(title, description, body, slug=''):
     {metadata}
     <link rel="icon" type="image/webp" href="assets/images/t.webp">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dm-sans-latin-wght-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/space.woff2">
     <link rel="stylesheet" href="assets/style.css">
     <script defer src="assets/main.js"></script>
 </head>
@@ -109,11 +110,7 @@ def document(title, description, body, slug=''):
 <main id="main">
 {body}
 </main>
-<footer class="wrap">
-  <a href="#top" class="signature">{name}</a>
-  <small>© <span id="year">{date.today().year}</span> {name}</small>
-  <div class="actions">{socials()}</div>
-</footer>
+<footer class="wrap"><small>© 2027 {name}</small></footer>
 </body></html>""")
 
 
@@ -134,7 +131,7 @@ def hero():
     <section class="hero" aria-labelledby="name">
       {waves()}
       <div class="intro">
-        <h1 id="name">{first} <i>{last}{stroke}{star}</i></h1>
+        <h1 id="name">{first} <i>{last}{stroke}</i></h1>
         <p class="role"><span class="sr">{esc(DATA['subtitle'])}</span><span aria-hidden="true" id="typed">{esc(DATA['subtitle'])}</span></p>
         <p class="tagline">{esc(DATA['tagline'])}</p>
       </div>
@@ -153,10 +150,10 @@ def section(slug, label, number, body, cls=''):
 def about():
     text = esc(DATA['about'])
     first, rest = text.split('. ', 1)
-    first = first.replace('Mathematics', '<em>Mathematics</em>').replace('Data Science &amp; Big Data Analytics', '<em>Data Science &amp; Big Data Analytics</em>')
+    first = first.replace('machine learning, GenAI, and data engineering', '<em>machine learning, GenAI, and data engineering</em>')
     return f"""<div class="bio">
         <p>{first}.</p><div><p>{rest}</p>
-        <div class="location">{star}{DATA['contact']['location']}</div></div>
+        <div class="location">{DATA['contact']['location']}</div></div>
     </div>"""
 
 
@@ -167,22 +164,19 @@ def experience():
         if i == 1:
             title = projects[1]['title']
             bullets[0] = bullets[0].replace(title, f'<a href="#faq-assistant">{title}</a>')
-        if i == 0:
-            groups = [('SignalOps', bullets[:2]), ('Insurance data extraction', bullets[2:])]
-        else:
-            groups = [('', bullets)]
-        body = ''
-        for focus, items in groups:
-            if focus:
-                body += f'<h4>{focus}</h4>'
-            body += '<ul class="bullets">' + ''.join(f'<li>{t}</li>' for t in items) + '</ul>'
-        mark = picture('assets/icons/'+j['logo'], '') if j['logo'] else 'KC'
+        body = '<ul class="bullets">' + ''.join(f'<li>{t}</li>' for t in bullets) + '</ul>'
+        mark = picture('assets/icons/'+j['logo'], '')
+        start = date.fromisoformat(j['start'] + '-01')
+        end = date.fromisoformat(j['end'] + '-01') if j['end'] else date.today()
+        months = (end.year-start.year)*12 + end.month-start.month + 1
+        years, remainder = divmod(months, 12)
+        duration = ' '.join(f"{n} {unit}{'s' if n > 1 else ''}" for n, unit in [(years,'yr'),(remainder,'mo')] if n)
         entries.append(f"""
         <li><article class="job">
          <div class="employer" aria-hidden="true">{mark}</div>
          <div class="job-head">
            <div><h3>{esc(j['company'])}</h3><p class="company">{esc(j['role'])}</p></div>
-           <p class="date">{j['dates']}</p>
+           <p class="date">{j['dates']}<span data-start="{j['start']}" data-end="{j['end'] or ''}">{duration}</span></p>
          </div>
          <div class="job-detail">{body}{tags(j['tags'])}</div>
         </article></li>""")
@@ -223,9 +217,9 @@ def card(p):
     return f"""
     <article class="project" id="{slug}">
       <div class="project-photo">{picture(p['image'], p['imageAlt'], (600, 400))}</div>
-      <div>{year}<h3><a href="{slug}.html">{title} {arrow}</a></h3>
+      <div>{year}<h3>{external(p['url'],p['title'])}</h3>
       <p>{esc(p['summary'])}</p>{tags(p['tags'])}
-      <div class="actions">{source(p)}</div>
+
       </div>
     </article>"""
 
@@ -248,12 +242,15 @@ def case(p):
 def education():
     cards = []
     for d in DATA['degrees']:
+        rank = ' · ' + esc(d['distinction']) if d.get('distinction') else ''
+        award = f'<p class="award">{esc(d["scholarship"])}</p>' if d.get('scholarship') else ''
         cards.append(f"""<article class="degree">
           <div class="campus">{picture(d['image'],d['school']+' campus', (510, 300))}
             <span>{DATA['contact']['location']}</span></div>
           <div><p class="date">{d['years']}</p>
           <h3>{esc(d['school'])}</h3><p>{esc(d['degree'])}</p>
-          <span class="grade">CGPA {d['cgpa']}</span></div>
+          <span class="grade">CGPA {d['cgpa']}{rank}</span>
+          {tags(d['subjects'])}{award}</div>
         </article>""")
     return '<div class="schools">' + ''.join(cards) + '</div>'
 
@@ -264,18 +261,20 @@ def grid(items):
 
 def skills():
     cards = []
-    for i, (label, items) in enumerate(DATA['skills'], 1):
+    for label, items in DATA['skills']:
         concepts, tools = [], []
         for item in items:
             logo_file = DATA['logos'].get(item)
             if logo_file:
                 mark = picture('assets/icons/' + logo_file, '')
+                if item == 'Git & GitHub':
+                    mark += picture('assets/icons/github.svg', '')
                 tools.append(f'<li><span>{mark}</span>{esc(item)}</li>')
             else:
                 concepts.append(item)
         chips = tags(concepts) if concepts else ''
         cards.append(f"""<article class="skill">
-            <h3><span aria-hidden="true">0{i}</span>{esc(label)}</h3>
+            <h3>{esc(label)}</h3>
             {chips}<ul class="tools">{''.join(tools)}</ul>
         </article>""")
     return grid(cards)
@@ -293,10 +292,6 @@ def certifications():
         cards.append(f"""<li><a href="{esc(target)}"{attrs}>
             {picture(image, '', (1600, 1237))}<h3>{title}</h3></a></li>""")
     return f"""
-    <div class="gallery-controls">
-      <button type="button" aria-label="Previous certificate" aria-controls="gallery">{right}</button>
-      <button type="button" aria-label="Next certificate" aria-controls="gallery">{right}</button>
-    </div>
     <ul class="gallery" id="gallery" aria-label="Certificate images" tabindex="0">{''.join(cards)}</ul>
     <dialog id="viewer" aria-labelledby="viewer-title">
       <button type="button" aria-label="Close certificate">{svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button>
@@ -308,7 +303,7 @@ def blogs():
     return grid(f"""<article class="blog"><p class="date">Medium · {minutes} min read</p>
         <h3>{esc(title)}</h3><p>{esc(excerpt)}</p>
         {external(url, 'Read article', 'aria-label="Read article '+esc(title)+'"')}</article>"""
-        for title, minutes, excerpt, url in DATA['blogs']) + external(links['Medium'], 'More on Medium')
+        for title, minutes, excerpt, url in DATA['blogs'])
 
 
 def contact():
@@ -318,15 +313,14 @@ def contact():
     phone = svg('<path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c-1 4-9 0-13-4S0 4 4 3Z"/>')
     return f"""
     <section id="contact" class="wrap">
-      <div class="invitation"><p class="available">{star}{c['availability']}</p>
-      <h2>{c['heading']}</h2><p>{c['copy']}</p></div>
+      <h2>Get in Touch</h2>
+      <p>{esc(c['copy'])}</p>
       <div class="reach">
-        <h3>Get in touch</h3>
-        <a class="email" href="mailto:{c['email']}">{c['email']} {arrow}</a>
-        <a href="tel:{tel}">{phone}{c['phone']}</a>
         <span>{pin}{c['location']}</span>
-        <div class="actions">{socials()}</div>
+        <a href="tel:{tel}">{phone}{c['phone']}</a>
+        <a href="mailto:{c['email']}">{svg('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>')}{c['email']}</a>
       </div>
+      {socials()}
     </section>"""
 
 

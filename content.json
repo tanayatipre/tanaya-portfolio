@@ -1,11 +1,13 @@
 {
   "name": "Tanaya Tipre",
   "tagline": "I build AI you can trust in the real world.",
-  "about": "I'm Tanaya, a data and AI practitioner with a background in Mathematics and a Master's in Data Science & Big Data Analytics. I enjoy working across machine learning, GenAI, and data engineering, turning ideas and unstructured data into practical systems. My focus is on building useful, dependable AI solutions and understanding how they perform in real-world workflows.",
+  "about": "I enjoy working across machine learning, GenAI, and data engineering, turning ideas and unstructured data into practical systems. My focus is on building useful, dependable AI solutions and understanding how they perform in real-world workflows.",
   "links": {
     "GitHub": "https://github.com/tanayatipre/",
     "LinkedIn": "https://www.linkedin.com/in/tanaya-tipre-035a56215/",
-    "Medium": "https://medium.com/@tanayatipre"
+    "Medium": "https://medium.com/@tanayatipre",
+    "Kaggle": "https://www.kaggle.com/tanayatipre",
+    "HackerRank": "https://www.hackerrank.com/profile/tanayatipre14"
   },
   "jobs": [
     {
@@ -22,7 +24,9 @@
         "AWS Bedrock",
         "Palantir Foundry"
       ],
-      "logo": "capgemini.png"
+      "logo": "capgemini.svg",
+      "start": "2025-10",
+      "end": null
     },
     {
       "role": "Software Product Development GenAI Intern",
@@ -37,7 +41,9 @@
         "RAG",
         "Fine-tuning"
       ],
-      "logo": null
+      "logo": "kagni.webp",
+      "start": "2025-01",
+      "end": "2025-07"
     },
     {
       "role": "AI Data Specialist – Freelancer",
@@ -51,7 +57,9 @@
         "Prompt Engineering",
         "LLM evaluation"
       ],
-      "logo": "scale-ai.svg"
+      "logo": "scale-ai.svg",
+      "start": "2023-11",
+      "end": "2025-09"
     }
   ],
   "projects": [
@@ -60,7 +68,7 @@
       "title": "FinLakehouse: AWS Iceberg Data Platform & Filing Extraction Pipeline",
       "year": "2026",
       "url": "https://github.com/tanayatipre/FinLakehouse",
-      "summary": "A lakehouse on AWS that turns market data and SEC filings into validated warehouse tables.",
+      "summary": "FinLakehouse brings 10M+ market and SEC XBRL records into an AWS lakehouse. Airflow routes malformed records to quarantine, while dbt builds tested warehouse tables. A separate extraction worker masks sensitive data in 10-K filings and routes each request by confidence.",
       "tags": [
         "AWS",
         "Apache Iceberg",
@@ -109,7 +117,7 @@
       "title": "Agentic Conversational FAQ Assistant",
       "year": "",
       "url": "https://github.com/tanayatipre/Agentcore-Project",
-      "summary": "An end-to-end assistant that answers FAQ questions while remembering the conversation.",
+      "summary": "A customer can ask about a Jio plan and follow up without repeating the details. LangGraph retrieves answers from a FAISS index of official FAQs, while AgentCore Memory keeps each customer’s conversations separate by session.",
       "tags": [
         "AWS Bedrock AgentCore",
         "LangGraph",
@@ -159,11 +167,14 @@
       "title": "End-to-End Air Quality Index Prediction using MLOps",
       "year": "",
       "url": "https://github.com/tanayatipre/End-to-End-Air-Quality-Index-Prediction-using-MLOps",
-      "summary": "A machine learning lifecycle project covering data processing, training, MLflow experiment tracking and deployment.",
+      "summary": "The pipeline validates air pollution readings, trains a CatBoost model and tracks prediction errors in MLflow. The Flask app reuses the fitted preprocessor to turn new readings into an AQI score and air quality category.",
       "tags": [
         "Python",
-        "Machine Learning",
-        "MLflow"
+        "CatBoost",
+        "MLflow",
+        "Flask",
+        "Docker",
+        "CI/CD"
       ],
       "diagram": [
         [
@@ -210,14 +221,28 @@
       "school": "MIT World Peace University",
       "years": "2023 – 2025",
       "cgpa": "9.11 / 10",
-      "image": "assets/images/mit-wpu.webp"
+      "image": "assets/images/mit-wpu.webp",
+      "subjects": [
+        "Machine Learning",
+        "Deep Learning",
+        "Artificial Intelligence",
+        "NLP"
+      ],
+      "distinction": "Top 10 in class"
     },
     {
       "degree": "B.Sc. Mathematics",
       "school": "Fergusson College",
       "years": "2020 – 2023",
       "cgpa": "8.85 / 10",
-      "image": "assets/images/fergusson.webp"
+      "image": "assets/images/fergusson.webp",
+      "subjects": [
+        "Python",
+        "Linear Algebra",
+        "Optimization Theory",
+        "German"
+      ],
+      "scholarship": "Scholarship for Higher Education (SHE) — Department of Science & Technology (DST), Government of India"
     }
   ],
   "skills": [
@@ -225,7 +250,7 @@
       "Programming",
       [
         "Python",
-        "SQL",
+        "MySQL",
         "R"
       ]
     ],
@@ -237,7 +262,8 @@
         "NLP",
         "LLMs",
         "PyTorch",
-        "MLflow"
+        "MLflow",
+        "Transformers"
       ]
     ],
     [
@@ -249,12 +275,12 @@
         "LangChain",
         "LangGraph",
         "Vector Databases",
-        "FAISS",
+        "MCP",
         "AWS Bedrock"
       ]
     ],
     [
-      "Data engineering",
+      "Data Engineering",
       [
         "PySpark",
         "Airflow",
@@ -262,31 +288,28 @@
         "dbt",
         "Athena",
         "DBMS",
-        "MySQL",
+        "SQL",
         "Palantir Foundry"
       ]
     ],
     [
-      "Cloud and development",
+      "Cloud & Deployment",
       [
         "AWS",
-        "S3",
         "GCP",
         "Docker",
         "Terraform",
-        "Git",
-        "GitHub Actions",
+        "Git & GitHub",
         "CI/CD",
         "Linux"
       ]
     ],
     [
-      "APIs and tools",
+      "APIs and Tools",
       [
         "APIs",
         "FastAPI",
         "Pydantic",
-        "Presidio",
         "Streamlit",
         "ServiceNow"
       ]
@@ -353,7 +376,6 @@
   "contact": {
     "heading": "Let's build something",
     "copy": "Open to collaborations for projects, brainstorming ideas and exploring new ventures. Feel free to reach out!",
-    "availability": "Open to full-time AI/ML roles",
     "location": "Pune, India",
     "phone": "+91 95612 76750",
     "email": "tanayatipre01@gmail.com"
@@ -376,16 +398,17 @@
     "MySQL": "mysql.svg",
     "Palantir Foundry": "palantir.svg",
     "AWS": "aws.svg",
-    "S3": "aws-s3.svg",
     "GCP": "googlecloud.svg",
     "Docker": "docker.svg",
     "Terraform": "terraform.svg",
-    "Git": "git.svg",
-    "GitHub Actions": "githubactions.svg",
     "Linux": "linux.svg",
     "FastAPI": "fastapi.svg",
     "Pydantic": "pydantic-icon.svg",
     "Streamlit": "streamlit.svg",
-    "ServiceNow": "servicenow.png"
+    "ServiceNow": "servicenow.png",
+    "CI/CD": "githubactions.svg",
+    "MCP": "modelcontextprotocol.svg",
+    "Transformers": "huggingface.svg",
+    "Git & GitHub": "git.svg"
   }
 }
