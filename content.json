@@ -33,11 +33,12 @@
       "company": "Kagni Commerce LLP",
       "dates": "January 2025 – July 2025",
       "bullets": [
-        "Built an Agentic Conversational FAQ Assistant using FAISS, AWS Bedrock AgentCore Memory, LangGraph and Streamlit over a Jio knowledge base.",
-        "Built a clinical trial protocol document generation system for diabetes (Phase 1 and Phase 2 trials), implementing RAG, fine-tuning models and optimizing GenAI workflows."
+        "Developed a GenAI-powered Clinical Trial Protocol Generation system for Phase II & III Diabetes studies, integrating Retrieval-Augmented Generation (RAG) to automate protocol drafting and improve consistency across clinical documentation.",
+        "Fine-tuned LLMs using real-world clinical trial data from ClinicalTrials.gov, focusing on 5 key protocol sections: Synopsis, Introduction, Study Design, Objectives, and Study Population.",
+        "Engineered an interactive, modular document-generation workflow enabling section-level editing, saving, and regeneration without affecting the complete protocol, streamlining document refinement and reducing repetitive manual work."
       ],
       "tags": [
-        "Agentic AI",
+        "GenAI",
         "RAG",
         "Fine-tuning"
       ],
@@ -48,7 +49,7 @@
     {
       "role": "AI Data Specialist – Freelancer",
       "company": "Scale AI",
-      "dates": "November 2023 – September 2025",
+      "dates": "November 2023 – October 2025",
       "bullets": [
         "Contributed 1,000+ hours across 25+ AI training projects, designing complex prompts, developing evaluation rubrics, and creating golden responses to assess LLM reasoning, factual accuracy, and instruction-following.",
         "Conducted comparative evaluations of Claude and Grok models, identifying reasoning and coding failures, assessing tool usage, and producing validated response rewrites."
@@ -59,14 +60,13 @@
       ],
       "logo": "scale-ai.svg",
       "start": "2023-11",
-      "end": "2025-09"
+      "end": "2025-10"
     }
   ],
   "projects": [
     {
       "slug": "finlakehouse",
       "title": "FinLakehouse: AWS Iceberg Data Platform & Filing Extraction Pipeline",
-      "year": "2026",
       "url": "https://github.com/tanayatipre/FinLakehouse",
       "summary": "FinLakehouse brings 10M+ market and SEC XBRL records into an AWS lakehouse. Airflow routes malformed records to quarantine, while dbt builds tested warehouse tables. A separate extraction worker masks sensitive data in 10-K filings and routes each request by confidence.",
       "tags": [
@@ -115,7 +115,6 @@
     {
       "slug": "faq-assistant",
       "title": "Agentic Conversational FAQ Assistant",
-      "year": "",
       "url": "https://github.com/tanayatipre/Agentcore-Project",
       "summary": "A customer can ask about a Jio plan and follow up without repeating the details. LangGraph retrieves answers from a FAISS index of official FAQs, while AgentCore Memory keeps each customer’s conversations separate by session.",
       "tags": [
@@ -165,7 +164,6 @@
     {
       "slug": "air-quality",
       "title": "End-to-End Air Quality Index Prediction using MLOps",
-      "year": "",
       "url": "https://github.com/tanayatipre/End-to-End-Air-Quality-Index-Prediction-using-MLOps",
       "summary": "The pipeline validates air pollution readings, trains a CatBoost model and tracks prediction errors in MLflow. The Flask app reuses the fitted preprocessor to turn new readings into an AQI score and air quality category.",
       "tags": [
@@ -228,7 +226,7 @@
         "Artificial Intelligence",
         "NLP"
       ],
-      "distinction": "Top 10 in class"
+      "distinction": "Top 10 in Class"
     },
     {
       "degree": "B.Sc. Mathematics",
@@ -242,7 +240,8 @@
         "Optimization Theory",
         "German"
       ],
-      "scholarship": "Scholarship for Higher Education (SHE) — Department of Science & Technology (DST), Government of India"
+      "scholarship": "Department of Science & Technology (DST), Government of India",
+      "distinction": "Scholarship for Higher Education (SHE)"
     }
   ],
   "skills": [
@@ -409,6 +408,6 @@
     "CI/CD": "githubactions.svg",
     "MCP": "modelcontextprotocol.svg",
     "Transformers": "huggingface.svg",
-    "Git & GitHub": "git.svg"
+    "Git & GitHub": "github.svg"
   }
 }

@@ -1,7 +1,6 @@
 // Inlined in the head to apply the saved palette before the first paint.
 (() => {
   const key = 'tanaya-portfolio-theme';
-  const system = matchMedia('(prefers-color-scheme: dark)');
   const offline = location.protocol === 'file:';
   let choice = offline ? new URLSearchParams(location.search).get('theme') : null;
   try {
@@ -11,7 +10,7 @@
   }
 
   function render() {
-    const dark = choice ? choice === 'dark' : system.matches;
+    const dark = choice !== 'light';
     const theme = dark ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
     const button = document.getElementById('theme');
@@ -30,7 +29,6 @@
   }
 
   render();
-  system.addEventListener('change', render);
   document.addEventListener('DOMContentLoaded', () => {
     render();
     document.getElementById('theme').addEventListener('click', () => {
