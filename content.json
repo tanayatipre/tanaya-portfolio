@@ -21,7 +21,8 @@
         "ServiceNow",
         "AWS Bedrock",
         "Palantir Foundry"
-      ]
+      ],
+      "logo": "capgemini.png"
     },
     {
       "role": "Software Product Development GenAI Intern",
@@ -35,7 +36,8 @@
         "Agentic AI",
         "RAG",
         "Fine-tuning"
-      ]
+      ],
+      "logo": null
     },
     {
       "role": "AI Data Specialist – Freelancer",
@@ -48,7 +50,8 @@
       "tags": [
         "Prompt Engineering",
         "LLM evaluation"
-      ]
+      ],
+      "logo": "scale-ai.svg"
     }
   ],
   "projects": [
@@ -97,7 +100,9 @@
         "Results": [
           "Modeled a Gold Star Schema in dbt (including SCD Type 2 company snapshots) with 25+ automated data quality tests, and reduced Athena scan volume by 35% via Iceberg partitioning and file compaction."
         ]
-      }
+      },
+      "image": "assets/images/finlakehouse.webp",
+      "imageAlt": "FinLakehouse workflow from ingestion through Iceberg storage and filing extraction to analytics"
     },
     {
       "slug": "faq-assistant",
@@ -145,7 +150,9 @@
         "Lessons": [
           "The two identifiers serve different purposes. The actor identifies the person, and the thread distinguishes separate conversations for that person. Both are needed when looking up or clearing a session."
         ]
-      }
+      },
+      "image": "assets/images/faq-assistant.webp",
+      "imageAlt": "FAQ assistant conversation comparing Jio plans"
     },
     {
       "slug": "air-quality",
@@ -192,22 +199,26 @@
         "Lessons": [
           "Saving the fitted preprocessor alongside the model lets the prediction service reuse the transformations learned during training."
         ]
-      }
+      },
+      "image": "assets/images/air-quality.webp",
+      "imageAlt": "Air Quality Predictor dashboard with pollutant readings, AQI and model pipeline"
     }
   ],
   "degrees": [
-    [
-      "M.Sc. Data Science & Big Data Analytics",
-      "MIT World Peace University, Pune",
-      "2023 – 2025",
-      "9.11 / 10"
-    ],
-    [
-      "B.Sc. Mathematics",
-      "Fergusson College, Pune",
-      "2020 – 2023",
-      "8.85 / 10"
-    ]
+    {
+      "degree": "M.Sc. Data Science & Big Data Analytics",
+      "school": "MIT World Peace University",
+      "years": "2023 – 2025",
+      "cgpa": "9.11 / 10",
+      "image": "assets/images/mit-wpu.webp"
+    },
+    {
+      "degree": "B.Sc. Mathematics",
+      "school": "Fergusson College",
+      "years": "2020 – 2023",
+      "cgpa": "8.85 / 10",
+      "image": "assets/images/fergusson.webp"
+    }
   ],
   "skills": [
     [
@@ -285,37 +296,37 @@
     {
       "name": "AWS Certified Data Engineer – Associate (DEA-C01)",
       "issuer": "AWS",
-      "image": null,
+      "image": "assets/certificates/aws-data.webp",
       "verificationUrl": null
     },
     {
       "name": "AWS Certified Cloud Practitioner (CLF-C02)",
       "issuer": "AWS",
-      "image": null,
+      "image": "assets/certificates/aws-cloud.webp",
       "verificationUrl": null
     },
     {
       "name": "Claude Certified Architect – Foundations (CCAR-F)",
       "issuer": "Anthropic",
-      "image": null,
+      "image": "assets/certificates/claude-architect.webp",
       "verificationUrl": null
     },
     {
       "name": "Claude Certified Developer – Foundations (CCDV-F)",
       "issuer": "Anthropic",
-      "image": null,
+      "image": "assets/certificates/claude-developer.webp",
       "verificationUrl": null
     },
     {
       "name": "Claude Certified Associate – Foundations (CCAO-F)",
       "issuer": "Anthropic",
-      "image": null,
+      "image": "assets/certificates/claude-associate.webp",
       "verificationUrl": null
     },
     {
       "name": "Google Cloud Associate Cloud Engineer",
       "issuer": "Google Cloud",
-      "image": null,
+      "image": "assets/certificates/google-cloud.webp",
       "verificationUrl": null
     }
   ],
@@ -347,5 +358,34 @@
     "phone": "+91 95612 76750",
     "email": "tanayatipre01@gmail.com"
   },
-  "description": "Tanaya Tipre’s AI and machine learning portfolio. Explore her work in GenAI, data engineering and MLOps, from conversational memory to financial data pipelines."
+  "description": "Tanaya Tipre’s AI and machine learning portfolio. Explore her work in GenAI, data engineering and MLOps, from conversational memory to financial data pipelines.",
+  "subtitle": "AI/ML Engineer",
+  "logos": {
+    "Python": "python.svg",
+    "R": "r.svg",
+    "PyTorch": "pytorch.svg",
+    "MLflow": "mlflow.svg",
+    "LangChain": "langchain.svg",
+    "LangGraph": "langgraph.svg",
+    "AWS Bedrock": "aws-bedrock.svg",
+    "PySpark": "apachespark.svg",
+    "Airflow": "apacheairflow.svg",
+    "Iceberg": "iceberg.png",
+    "dbt": "dbt-icon.svg",
+    "Athena": "aws-athena.svg",
+    "MySQL": "mysql.svg",
+    "Palantir Foundry": "palantir.svg",
+    "AWS": "aws.svg",
+    "S3": "aws-s3.svg",
+    "GCP": "googlecloud.svg",
+    "Docker": "docker.svg",
+    "Terraform": "terraform.svg",
+    "Git": "git.svg",
+    "GitHub Actions": "githubactions.svg",
+    "Linux": "linux.svg",
+    "FastAPI": "fastapi.svg",
+    "Pydantic": "pydantic-icon.svg",
+    "Streamlit": "streamlit.svg",
+    "ServiceNow": "servicenow.png"
+  }
 }

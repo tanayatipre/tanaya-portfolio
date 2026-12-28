@@ -36,7 +36,13 @@ arrow = svg('<path d="M5 19 19 5M6 5h13v13"/>')
 down = svg('<path d="M12 3v18m-7-7 7 7 7-7"/>')
 right = svg('<path d="M3 12h18M14 5l7 7-7 7"/>')
 star = svg('<path fill="currentColor" d="M24 0c1.5 17 5 22 24 24-19 2-22.5 7-24 24C22 31 18 26 0 24 18 22 22 17 24 0Z"/>','0 0 48 48','star')
-logo = '<span class="logo" aria-hidden="true">T<i>T</i>' + star + '</span>'
+logo = '<img class="logo" src="assets/images/t.webp" width="36" height="36" alt="">'
+
+def picture(src, alt, size=(32, 32)):
+    if not (ROOT / src).is_file():
+        raise ValueError(f'Missing site asset {src}')
+    width, height = size
+    return f'<img width="{width}" height="{height}" src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async">'
 
 
 def external(url, label, extra=''):
@@ -57,7 +63,7 @@ def navigation(home):
     return f"""
     <a class="skip" href="#main">Skip to content</a>
     <header><div class="wrap bar">
-      <a class="brand" href="{prefix}#top" aria-label="TT — Tanaya Tipre home">{logo}</a>
+      <a class="brand" href="{prefix}#top" aria-label="Tanaya Tipre home">{logo}</a>
       <nav id="nav" aria-label="Main">{nav}</nav>
       <div class="controls">
         <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">{moon}{sun}</button>
@@ -93,8 +99,7 @@ def document(title, description, body, slug=''):
     <title>{esc(title)}</title>
     <meta name="description" content="{esc(description)}">
     {metadata}
-    <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/instrument-serif-latin-400-normal.woff2">
+    <link rel="icon" type="image/webp" href="assets/images/t.webp">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dm-sans-latin-wght-normal.woff2">
     <link rel="stylesheet" href="assets/style.css">
     <script defer src="assets/main.js"></script>
@@ -130,7 +135,8 @@ def hero():
       {waves()}
       <div class="intro">
         <h1 id="name">{first} <i>{last}{stroke}{star}</i></h1>
-        <p>{esc(DATA['tagline'])}</p>
+        <p class="role"><span class="sr">{esc(DATA['subtitle'])}</span><span aria-hidden="true" id="typed">{esc(DATA['subtitle'])}</span></p>
+        <p class="tagline">{esc(DATA['tagline'])}</p>
       </div>
       <a class="scroll" href="#about"><span>{down}</span>Scroll to explore</a>
     </section>"""
@@ -142,6 +148,16 @@ def section(slug, label, number, body, cls=''):
       <h2 id="{slug}-heading"><span class="number" aria-hidden="true">0{number}</span>{label}</h2>
       {body}
     </section>"""
+
+
+def about():
+    text = esc(DATA['about'])
+    first, rest = text.split('. ', 1)
+    first = first.replace('Mathematics', '<em>Mathematics</em>').replace('Data Science &amp; Big Data Analytics', '<em>Data Science &amp; Big Data Analytics</em>')
+    return f"""<div class="bio">
+        <p>{first}.</p><div><p>{rest}</p>
+        <div class="location">{star}{DATA['contact']['location']}</div></div>
+    </div>"""
 
 
 def experience():
@@ -160,11 +176,15 @@ def experience():
             if focus:
                 body += f'<h4>{focus}</h4>'
             body += '<ul class="bullets">' + ''.join(f'<li>{t}</li>' for t in items) + '</ul>'
+        mark = picture('assets/icons/'+j['logo'], '') if j['logo'] else 'KC'
         entries.append(f"""
         <li><article class="job">
-         <p class="date">{j['dates']}</p>
-         <div><h3>{esc(j['role'])}</h3><p class="company">{esc(j['company'])}</p>
-         {body}{tags(j['tags'])}</div>
+         <div class="employer" aria-hidden="true">{mark}</div>
+         <div class="job-head">
+           <div><h3>{esc(j['company'])}</h3><p class="company">{esc(j['role'])}</p></div>
+           <p class="date">{j['dates']}</p>
+         </div>
+         <div class="job-detail">{body}{tags(j['tags'])}</div>
         </article></li>""")
     return '<ol class="timeline">' + ''.join(entries) + '</ol>'
 
@@ -202,10 +222,10 @@ def card(p):
     year = f'<p class="date">{p["year"]}</p>' if p['year'] else ''
     return f"""
     <article class="project" id="{slug}">
-      {diagram(p)}
-      <div>{year}<h3>{title}</h3>
+      <div class="project-photo">{picture(p['image'], p['imageAlt'], (600, 400))}</div>
+      <div>{year}<h3><a href="{slug}.html">{title} {arrow}</a></h3>
       <p>{esc(p['summary'])}</p>{tags(p['tags'])}
-      <div class="actions"><a class="button" href="{slug}.html" aria-label="Read case study for {title}">Read case study {right}</a>{source(p)}</div>
+      <div class="actions">{source(p)}</div>
       </div>
     </article>"""
 
@@ -226,9 +246,16 @@ def case(p):
 
 
 def education():
-    return ''.join(f"""<article class="degree"><p class="date">{years}</p>
-        <div><h3>{esc(title)}</h3><p>{school}</p></div><p>CGPA <strong>{cgpa}</strong></p></article>"""
-        for title, school, years, cgpa in DATA['degrees'])
+    cards = []
+    for d in DATA['degrees']:
+        cards.append(f"""<article class="degree">
+          <div class="campus">{picture(d['image'],d['school']+' campus', (510, 300))}
+            <span>{DATA['contact']['location']}</span></div>
+          <div><p class="date">{d['years']}</p>
+          <h3>{esc(d['school'])}</h3><p>{esc(d['degree'])}</p>
+          <span class="grade">CGPA {d['cgpa']}</span></div>
+        </article>""")
+    return '<div class="schools">' + ''.join(cards) + '</div>'
 
 
 def grid(items):
@@ -236,38 +263,45 @@ def grid(items):
 
 
 def skills():
-    icons = ['M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
-             'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
-             'M10 3Q10 12 1 12Q10 12 10 21Q10 12 19 12Q10 12 10 3ZM19 1v6m-3-3h6M19 16v6m-3-3h6',
-             'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
-             'M7 19a5 5 0 0 1-1-10 7 7 0 0 1 14 2 4 4 0 0 1-1 8z',
-             'M8 4H3v16h5M16 4h5v16h-5M7 12h10m-4-4 4 4-4 4']
     cards = []
-    for (label,items), path in zip(DATA['skills'],icons):
-        icon = svg(f'<path d="{path}"/>')
-        cards.append(f'<article class="skill"><h3>{icon}{esc(label)}</h3>{tags(items)}</article>')
+    for i, (label, items) in enumerate(DATA['skills'], 1):
+        concepts, tools = [], []
+        for item in items:
+            logo_file = DATA['logos'].get(item)
+            if logo_file:
+                mark = picture('assets/icons/' + logo_file, '')
+                tools.append(f'<li><span>{mark}</span>{esc(item)}</li>')
+            else:
+                concepts.append(item)
+        chips = tags(concepts) if concepts else ''
+        cards.append(f"""<article class="skill">
+            <h3><span aria-hidden="true">0{i}</span>{esc(label)}</h3>
+            {chips}<ul class="tools">{''.join(tools)}</ul>
+        </article>""")
     return grid(cards)
 
 
 def certifications():
     cards = []
     for cert in DATA['certifications']:
-        title, issuer = esc(cert['name']), esc(cert['issuer'])
+        title = esc(cert['name'])
         image, url = cert['image'], cert['verificationUrl']
-        badge = '<div class="badge empty" aria-hidden="true"></div>'
-        if image:
-            file = (ROOT / image).resolve()
-            if not file.is_relative_to(ROOT / 'assets') or not file.is_file():
-                raise ValueError(f'Missing badge in assets for {title}')
-            badge = f'<img class="badge" src="{esc(image)}" width="76" height="76" alt="" loading="lazy">'
-        if url:
-            if urlsplit(url).scheme != 'https' or not urlsplit(url).hostname:
-                raise ValueError(f'Expected an HTTPS verification URL for {title}')
-            verify = external(url, 'Verify credential', f'aria-label="Verify credential for {title}"')
-        else:
-            verify = '<span class="pending">Verification link coming soon</span>'
-        cards.append(f'<article class="cert">{badge}<h3>{title}</h3><p>{issuer}</p>{verify}</article>')
-    return grid(cards)
+        if url and (urlsplit(url).scheme != 'https' or not urlsplit(url).hostname):
+            raise ValueError(f'Expected an HTTPS verification URL for {title}')
+        target = url or image
+        attrs = ' target="_blank" rel="noopener noreferrer"' if url else ' class="preview"'
+        cards.append(f"""<li><a href="{esc(target)}"{attrs}>
+            {picture(image, '', (1600, 1237))}<h3>{title}</h3></a></li>""")
+    return f"""
+    <div class="gallery-controls">
+      <button type="button" aria-label="Previous certificate" aria-controls="gallery">{right}</button>
+      <button type="button" aria-label="Next certificate" aria-controls="gallery">{right}</button>
+    </div>
+    <ul class="gallery" id="gallery" aria-label="Certificate images" tabindex="0">{''.join(cards)}</ul>
+    <dialog id="viewer" aria-labelledby="viewer-title">
+      <button type="button" aria-label="Close certificate">{svg('<path d="M5 5l14 14M19 5 5 19"/>')}</button>
+      <img alt=""><p id="viewer-title"></p>
+    </dialog>"""
 
 
 def blogs():
@@ -280,23 +314,29 @@ def blogs():
 def contact():
     c = DATA['contact']
     tel = c['phone'].replace(' ','')
+    pin = svg('<path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="2.5"/>')
+    phone = svg('<path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c-1 4-9 0-13-4S0 4 4 3Z"/>')
     return f"""
-    <section id="contact"><div class="wrap">
-      <p class="available">{star}{c['availability']}</p>
-      <h2>{c['heading']}</h2><p>{c['copy']}</p>
-      <a class="email" href="mailto:{c['email']}">{c['email']} {arrow}</a>
-      <div class="actions"><span>{c['location']}</span><a href="tel:{tel}">{c['phone']}</a>{socials()}</div>
-    </div></section>"""
+    <section id="contact" class="wrap">
+      <div class="invitation"><p class="available">{star}{c['availability']}</p>
+      <h2>{c['heading']}</h2><p>{c['copy']}</p></div>
+      <div class="reach">
+        <h3>Get in touch</h3>
+        <a class="email" href="mailto:{c['email']}">{c['email']} {arrow}</a>
+        <a href="tel:{tel}">{phone}{c['phone']}</a>
+        <span>{pin}{c['location']}</span>
+        <div class="actions">{socials()}</div>
+      </div>
+    </section>"""
 
 
-about = esc(DATA['about']).replace("I&#x27;m Tanaya,", "<i>I&#x27;m Tanaya,</i>")
 home = ''.join([
     hero(),
-    section('about','About Me',1,f'<p>{about}</p>','about'),
+    section('about','About Me',1,about(),'about'),
     section('experience','Experience',2,experience()),
     section('projects','Selected Projects',3,''.join(map(card,projects))),
     section('education','Education',4,education()),
-    section('skills','Technical Skills',5,skills()),
+    section('skills','Tech Stack',5,skills()),
     section('certifications','Certifications',6,certifications()),
     section('blogs','Blogs',7,blogs()),
     contact(),
