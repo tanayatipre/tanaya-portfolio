@@ -67,7 +67,7 @@ button {display:none}
 .link:hover .icon,.bar .button:hover .icon {transform:translate(2px,-2px)}
 .hero {position:relative;isolation:isolate;display:grid;place-items:center;min-height:max(590px,100svh - var(--bar));overflow:hidden;text-align:center}
 .intro {margin-top:calc(-1 * var(--bar));padding-bottom:1.4vh}
-.intro h1 {font:800 min(11.4vw,190px)/1.14 var(--display);letter-spacing:-.045em;white-space:nowrap;padding-right:.064em}
+.intro h1 {font:400 min(11.4vw,190px)/1.14 var(--display);letter-spacing:-.045em;white-space:nowrap;padding-right:.064em}
 .intro i {color:var(--focus);display:inline-block;position:relative;font-style:normal}
 .role {display:flex;align-items:center;justify-content:center;font-size:clamp(1.45rem,2.6vw,2.75rem);font-weight:650;letter-spacing:-.045em;margin-top:clamp(24px,3vw,48px);min-height:1.6em}
 #typed {position:relative;line-height:1.2}
@@ -93,12 +93,10 @@ button {display:none}
 .about h2 {margin-bottom:32px}
 .about {text-align:center}
 .about h2::after {margin-inline:auto}
-.bio {max-width:920px;margin:auto}
-.bio>p {font-size:clamp(1.55rem,2.6vw,2.65rem);line-height:1.32;font-weight:700;letter-spacing:-.032em;text-wrap:balance}
-.bio>div {max-width:65ch;margin:22px auto 0;color:var(--muted)}
-.bio .location {justify-content:center;color:var(--focus)}
+.bio {max-width:65ch;margin:auto;color:var(--muted);font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.72}
+.bio>div {margin-top:16px}
+.bio .location {justify-content:center;color:var(--focus);font-size:inherit}
 .bio em {color:var(--focus);font-style:normal}
-.bio>div {font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.72}
 .location,.date,.grade,.campus span,.skill h3 span {font:550 .9rem/1.5 var(--mono)}
 .location {display:flex;align-items:center;gap:10px;margin-top:24px}
 .location .star {width:20px;height:20px}
@@ -118,7 +116,6 @@ button {display:none}
 .project h3 a.link {display:inline;font-weight:inherit;line-height:inherit}
 .degree .tags {margin-top:16px}
 .degree .tags li {border-radius:6px}
-.award {margin-top:15px;color:var(--focus);font-size:.95rem;font-weight:550;line-height:1.45}
 
 .company,.blog>p,.project p,small {color:var(--muted)}
 .date,.project .date,.blog .date {color:var(--focus)}
@@ -157,11 +154,10 @@ figure {padding:24px 5%;display:grid;align-items:center;align-self:stretch;min-h
 .school-name {justify-content:space-between;margin:4px 0 8px;flex-wrap:nowrap}
 .school-name h3 {min-width:0;overflow-wrap:anywhere}
 .school-name .date {white-space:nowrap}
-.academic>p:not(.award) {color:var(--muted)}
+.academic>p {color:var(--muted)}
 .honours {margin-top:18px;align-items:stretch;flex-wrap:nowrap;gap:8px}
 .grade {display:flex;align-items:center;padding:6px 9px;border-radius:7px;background:var(--pale);color:var(--focus);border:1px solid var(--blue);font-size:clamp(.72rem,1vw,.87rem)}
 .grade:first-child {white-space:nowrap}
-.degree .award {font-size:.88rem;color:var(--muted);margin-top:8px}
 .campus {position:relative}
 .campus img {display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:1.7;border-radius:12px}
 .campus span {position:absolute;bottom:14px;left:14px;padding:5px 10px;background:#10151de8;color:white;border-radius:6px;font-size:.8rem}

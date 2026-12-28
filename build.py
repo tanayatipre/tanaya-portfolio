@@ -238,7 +238,6 @@ def case(p):
 def education():
     cards = []
     for d in DATA['degrees']:
-        award = f'<p class="award">{esc(d["scholarship"])}</p>' if d.get('scholarship') else ''
         cards.append(f"""<article class="degree">
           <div class="campus">{picture(d['image'],d['school']+' campus', (510, 300))}
             <span>{DATA['contact']['location']}</span></div>
@@ -247,7 +246,7 @@ def education():
             <p>{esc(d['degree'])}</p>
             <div class="honours"><span class="grade">CGPA {d['cgpa']}</span>
               <span class="grade">{esc(d['distinction'])}</span></div>
-            {award}{tags(d['subjects'])}</div>
+            {tags(d['subjects'])}</div>
         </article>""")
     return '<div class="schools">' + ''.join(cards) + '</div>'
 

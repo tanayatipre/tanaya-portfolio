@@ -33,7 +33,7 @@
       "company": "Kagni Commerce LLP",
       "dates": "January 2025 – July 2025",
       "bullets": [
-        "Developed a GenAI-powered Clinical Trial Protocol Generation system for Phase II & III Diabetes studies, integrating Retrieval-Augmented Generation (RAG) to automate protocol drafting and improve consistency across clinical documentation.",
+        "Developed a GenAI-powered Clinical Trial Protocol Generation system for Phase 1 and 2 Diabetes studies, integrating Retrieval-Augmented Generation (RAG) to automate protocol drafting and improve consistency across clinical documentation.",
         "Fine-tuned LLMs using real-world clinical trial data from ClinicalTrials.gov, focusing on 5 key protocol sections: Synopsis, Introduction, Study Design, Objectives, and Study Population.",
         "Engineered an interactive, modular document-generation workflow enabling section-level editing, saving, and regeneration without affecting the complete protocol, streamlining document refinement and reducing repetitive manual work."
       ],
@@ -240,8 +240,7 @@
         "Optimization Theory",
         "German"
       ],
-      "scholarship": "Department of Science & Technology (DST), Government of India",
-      "distinction": "Scholarship for Higher Education (SHE)"
+      "distinction": "Scholarship for Higher Education (SHE) Govt. of India."
     }
   ],
   "skills": [
