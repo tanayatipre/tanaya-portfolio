@@ -93,7 +93,7 @@ button {display:none}
 .about h2 {margin-bottom:32px}
 .about {text-align:center}
 .about h2::after {margin-inline:auto}
-.bio {max-width:65ch;margin:auto;color:var(--muted);font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.72}
+.bio {max-width:78ch;margin:auto;color:var(--muted);font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.72}
 .bio p + p {margin-top:1em}
 .bio .location {justify-content:center;color:var(--focus);font-size:inherit}
 .location,.date,.grade,.campus span,.skill h3 span {font:550 .9rem/1.5 var(--mono)}
