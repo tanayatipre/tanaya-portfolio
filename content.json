@@ -1,7 +1,11 @@
 {
   "name": "Tanaya Tipre",
   "tagline": "I build AI you can trust in the real world.",
-  "about": "I enjoy working across machine learning, GenAI, and data engineering, turning ideas and unstructured data into practical systems. My focus is on building useful, dependable AI solutions and understanding how they perform in real-world workflows.",
+  "about": [
+    "I'm Tanaya, a Mathematics graduate with a Master's in Data Science & Big Data Analytics. I enjoy working at the intersection of Generative AI, Machine Learning, and AI Agents, where I can turn ideas, raw data, and complex problems into practical solutions.",
+    "My experience spans building GenAI applications, experimenting with language models, developing data pipelines, and working with machine learning systems.",
+    "My focus is simple: ship reliable models, clean pipelines, and useful products. I believe good engineering is as much about understanding the problem and keeping things simple as it is about choosing the right technology. If I can't explain something simply, I don't understand it well enough yet."
+  ],
   "links": {
     "GitHub": "https://github.com/tanayatipre/",
     "LinkedIn": "https://www.linkedin.com/in/tanaya-tipre-035a56215/",

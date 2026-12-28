@@ -2,8 +2,8 @@
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
 
 :root {
-  --paper:#fffaf6; --card:#fff; --ink:#18131d; --muted:#615861; --line:#e9ded9;
-  --pale:#ffede6; --blue:#eab7a9; --deep:#e5553a; --focus:#ab321c;
+  --paper:#f5fbfa; --card:#fff; --ink:#0a2028; --muted:#435e64; --line:#d4e6e6;
+  --pale:#d6f5ef; --blue:#8acdc4; --deep:#21c6b1; --focus:#00675d;
   --display:"Plus Jakarta Sans",Arial,sans-serif;
   --mono:"JetBrains Mono",monospace;
   --gutter:clamp(20px,6vw,104px);
@@ -12,8 +12,8 @@
 }
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --paper:#06050a; --card:#100e16; --ink:#f5f0e8; --muted:#b5aba3; --line:#2c2632;
-  --pale:#2a191c; --blue:#6a3632; --deep:#ff694d; --focus:#ff856c;
+  --paper:#050c12; --card:#0c1821; --ink:#effaf9; --muted:#afc7cd; --line:#203740;
+  --pale:#0d302f; --blue:#23665f; --deep:#2dd4bf; --focus:#64e8d4;
 }
 * {box-sizing:border-box}
 html {scroll-padding-top:24px}
@@ -55,8 +55,8 @@ button {display:none}
 :root:not([data-theme="dark"]) #theme svg:last-child,
 [data-theme="dark"] #theme svg:first-child {display:none}
 [data-theme="dark"] .waves {opacity:.32}
-[data-theme="dark"] body {background:radial-gradient(ellipse at 22% 0%,#23133766,transparent 60%),radial-gradient(ellipse at 92% 90%,#43191744,transparent 58%),var(--paper);background-attachment:fixed}
-[data-theme="dark"] .button {background:var(--deep);color:#100a0c}
+[data-theme="dark"] body {background:radial-gradient(ellipse at 22% 0%,#11345666,transparent 60%),radial-gradient(ellipse at 92% 90%,#065a5644,transparent 58%),var(--paper);background-attachment:fixed}
+[data-theme="dark"] .button {background:var(--deep);color:#042322}
 [data-theme="dark"] .button:hover {background:var(--focus)}
 .button,.link,.email {display:inline-flex;align-items:center;gap:9px;font-weight:550;line-height:1.35}
 .button {border-radius:100px;padding:14px 22px;color:var(--card);background:var(--ink);font-size:.95rem}
@@ -94,9 +94,8 @@ button {display:none}
 .about {text-align:center}
 .about h2::after {margin-inline:auto}
 .bio {max-width:65ch;margin:auto;color:var(--muted);font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.72}
-.bio>div {margin-top:16px}
+.bio p + p {margin-top:1em}
 .bio .location {justify-content:center;color:var(--focus);font-size:inherit}
-.bio em {color:var(--focus);font-style:normal}
 .location,.date,.grade,.campus span,.skill h3 span {font:550 .9rem/1.5 var(--mono)}
 .location {display:flex;align-items:center;gap:10px;margin-top:24px}
 .location .star {width:20px;height:20px}
@@ -196,7 +195,7 @@ body:has(dialog[open]) {overflow:hidden}
 .blog {display:flex;flex-direction:column}
 .blog .link {margin-top:auto;align-self:flex-start}
 #contact {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr minmax(366px,44%);align-items:center;gap:6%;padding:clamp(32px,5vw,78px);border:1px solid var(--blue);border-radius:26px;background:radial-gradient(ellipse 85% 61% at 42% 110%,var(--blue),transparent 74%),var(--card)}
-#contact::before {content:"";position:absolute;z-index:-1;pointer-events:none;width:135%;height:66%;left:-20%;top:87%;background:var(--paper);border-radius:50%;box-shadow:0 -5px 36px #ff694d44,0 -1px 4px var(--deep)}
+#contact::before {content:"";position:absolute;z-index:-1;pointer-events:none;width:135%;height:66%;left:-20%;top:87%;background:var(--paper);border-radius:50%;box-shadow:0 -5px 36px #2dd4bf44,0 -1px 4px var(--deep)}
 #contact h2 {font-size:clamp(3.4rem,5.55vw,5.7rem);line-height:1.04;letter-spacing:-.055em}
 #contact h2 span {color:var(--deep)}
 .invitation p {margin:25px 0;max-width:43ch}
@@ -204,7 +203,7 @@ body:has(dialog[open]) {overflow:hidden}
 .reach h3 {color:var(--focus);text-transform:uppercase;font:700 .86rem var(--mono);letter-spacing:.1em}
 .reach h3::before {content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--deep);border-radius:50%}
 .reach .email {display:flex;justify-content:space-between;gap:6px;background:var(--paper);border-radius:14px;padding:10px 10px 10px 15px;border:1px solid var(--blue);margin:18px 0;font:650 clamp(.9rem,1.25vw,1.15rem) var(--mono);overflow-wrap:anywhere}
-.email svg {background:var(--deep);border-radius:50%;width:38px;height:38px;padding:9px;color:#090609}
+.email svg {background:var(--deep);border-radius:50%;width:38px;height:38px;padding:9px;color:#042322}
 .details,.details>* {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .details {justify-content:space-between;font-size:.91rem;color:var(--muted)}
 .details svg {color:var(--focus)}

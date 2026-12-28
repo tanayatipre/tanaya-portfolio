@@ -91,7 +91,7 @@ def document(title, description, body, slug=''):
     base = '<base href="/">' if error and host.hostname != 'localhost' else ''
     write((slug or 'index') + '.html', f"""
 <!doctype html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-theme="dark">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -148,12 +148,10 @@ def section(slug, label, number, body, cls=''):
 
 
 def about():
-    text = esc(DATA['about'])
-    first, rest = text.split('. ', 1)
-    first = first.replace('machine learning, GenAI, and data engineering', '<em>machine learning, GenAI, and data engineering</em>')
+    paragraphs = ''.join(f'<p>{esc(text)}</p>' for text in DATA['about'])
     return f"""<div class="bio">
-        <p>{first}.</p><div><p>{rest}</p>
-        <div class="location">{DATA['contact']['location']}</div></div>
+        {paragraphs}
+        <div class="location">{esc(DATA['contact']['location'])}</div>
     </div>"""
 
 
