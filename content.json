@@ -3,7 +3,6 @@
   "tagline": "I build AI you can trust in the real world.",
   "about": [
     "I'm Tanaya, a Mathematics graduate with a Master's in Data Science & Big Data Analytics. I enjoy working at the intersection of Generative AI, Machine Learning, and AI Agents, where I can turn ideas, raw data, and complex problems into practical solutions.",
-    "My experience spans building GenAI applications, experimenting with language models, developing data pipelines, and working with machine learning systems.",
     "My focus is simple: ship reliable models, clean pipelines, and useful products. I believe good engineering is as much about understanding the problem and keeping things simple as it is about choosing the right technology. If I can't explain something simply, I don't understand it well enough yet."
   ],
   "links": {
@@ -270,10 +269,6 @@
     [
       "AI and ML",
       [
-        "Machine Learning",
-        "Deep Learning",
-        "NLP",
-        "LLMs",
         "PyTorch",
         "MLflow",
         "Transformers"
@@ -282,12 +277,8 @@
     [
       "GenAI",
       [
-        "RAG",
-        "Agentic AI",
-        "Prompt Engineering",
         "LangChain",
         "LangGraph",
-        "Vector Databases",
         "MCP",
         "AWS Bedrock"
       ]
@@ -300,8 +291,6 @@
         "Iceberg",
         "dbt",
         "Athena",
-        "DBMS",
-        "SQL",
         "Palantir Foundry"
       ]
     ],
@@ -320,7 +309,6 @@
     [
       "APIs and Tools",
       [
-        "APIs",
         "FastAPI",
         "Pydantic",
         "Streamlit",

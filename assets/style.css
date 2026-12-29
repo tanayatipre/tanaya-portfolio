@@ -19,7 +19,10 @@
 html {scroll-padding-top:24px}
 img {max-width:100%}
 .sr {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
-body {margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.6 var(--display)}
+#particles {position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.8}
+[data-theme="light"] #particles {opacity:.52}
+@media print {#particles {display:none}}
+body {isolation:isolate;margin:0;background:var(--paper);color:var(--ink);font:400 1.06rem/1.6 var(--display)}
 h1,h2,h3,h4,p,ul,ol,figure {margin:0}
 ul,ol {padding:0}
 h1,h2 {font:400 clamp(3.5rem,6.2vw,6rem)/1.04 var(--display);letter-spacing:-.035em}
@@ -54,7 +57,6 @@ button {display:none}
 #theme .icon {width:21px;height:21px}
 :root:not([data-theme="dark"]) #theme svg:last-child,
 [data-theme="dark"] #theme svg:first-child {display:none}
-[data-theme="dark"] .waves {opacity:.32}
 [data-theme="dark"] body {background:radial-gradient(ellipse at 22% 0%,#11345666,transparent 60%),radial-gradient(ellipse at 92% 90%,#065a5644,transparent 58%),var(--paper);background-attachment:fixed}
 [data-theme="dark"] .button {background:var(--deep);color:#042322}
 [data-theme="dark"] .button:hover {background:var(--focus)}
@@ -74,7 +76,6 @@ button {display:none}
 #typed.active::after {content:"";position:absolute;left:calc(100% + 4px);top:7%;height:86%;width:2px;background:var(--focus)}
 .role {position:relative}
 .tagline {color:var(--muted);font-size:clamp(1.12rem,1.6vw,1.65rem);line-height:1.45;letter-spacing:-.025em;margin:8px auto 0}
-.waves {width:100%;height:48%;position:absolute;bottom:0;left:0;z-index:-2;stroke:var(--deep);fill:none;stroke-width:1;opacity:.76}
 .scroll {position:absolute;bottom:clamp(27px,5.8vh,76px);display:grid;justify-items:center;gap:12px;font-size:.82rem;font-weight:500}
 .scroll span {display:grid;place-items:center;width:44px;aspect-ratio:1;border:1px solid var(--deep);border-radius:50%;background:var(--pale)}
 .scroll .icon {font-size:18px}
@@ -85,7 +86,7 @@ button {display:none}
   #experience,#projects {contain-intrinsic-block-size:auto 1250px}
   #certifications {contain-intrinsic-block-size:auto 530px}
 }
-.section h2,#contact h2 {font:800 clamp(2.5rem,4.3vw,4rem)/1.09 var(--display);letter-spacing:-.04em}
+.section h2,#contact h2 {font:800 clamp(2.3rem,3.95vw,3.7rem)/1.09 var(--display);letter-spacing:-.04em}
 .section h2 {margin-bottom:clamp(40px,4.5vw,68px)}
 .section h2::after {content:"";display:block;width:54px;height:3px;background:var(--deep);margin-top:16px}
 .number {display:none}
@@ -167,8 +168,6 @@ figure {padding:24px 5%;display:grid;align-items:center;align-self:stretch;min-h
 #skills .skill {background:var(--paper);border-radius:16px;padding:clamp(18px,1.65vw,24px)}
 .skill h3 {font-weight:650;display:flex;align-items:center;gap:12px;margin-bottom:20px}
 .skill h3 span {color:var(--focus)}
-.skill .tags {margin-bottom:18px}
-.skill .tags li {font-size:.82rem;padding:5px 10px}
 .tools {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 6px}
 .tools li {display:flex;align-items:center;gap:9px;font-size:.9rem;letter-spacing:-.02em;font-weight:520;line-height:1.25}
 .tools span {display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;background:white;border-radius:9px}
@@ -196,7 +195,7 @@ body:has(dialog[open]) {overflow:hidden}
 .blog .link {margin-top:auto;align-self:flex-start}
 #contact {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr minmax(366px,44%);align-items:center;gap:6%;padding:clamp(32px,5vw,78px);border:1px solid var(--blue);border-radius:26px;background:radial-gradient(ellipse 85% 61% at 42% 110%,var(--blue),transparent 74%),var(--card)}
 #contact::before {content:"";position:absolute;z-index:-1;pointer-events:none;width:135%;height:66%;left:-20%;top:87%;background:var(--paper);border-radius:50%;box-shadow:0 -5px 36px #2dd4bf44,0 -1px 4px var(--deep)}
-#contact h2 {font-size:clamp(3.05rem,5vw,5.1rem);line-height:1.04;letter-spacing:-.055em}
+#contact h2 {font-size:clamp(2.8rem,4.6vw,4.7rem);line-height:1.04;letter-spacing:-.055em}
 #contact h2 span {color:var(--deep)}
 .invitation p {margin:25px 0;max-width:43ch}
 .reach {padding:clamp(18px,2vw,30px);border:1px solid var(--blue);border-radius:20px;background:var(--card)}
@@ -223,7 +222,7 @@ body:has(dialog[open]) {overflow:hidden}
 }
 @media(max-width:520px){
   #contact {padding:32px 14px 20px}
-  #contact h2 {font-size:clamp(2.2rem,9vw,3.05rem)}
+  #contact h2 {font-size:clamp(2rem,8.3vw,2.8rem)}
   .reach {padding:14px}
   .reach .email {font-size:clamp(.7rem,3.2vw,.87rem);padding:8px}
   .email svg {width:27px;height:27px;padding:5px}
@@ -238,7 +237,7 @@ footer.wrap {justify-content:center;padding:34px 0;font-size:1rem}
 .case .tags {margin-bottom:70px}
 .back .icon {transform:rotate(180deg)!important}
 .case section {border-top:1px solid var(--line);padding:48px 0}
-.case section h2 {font-size:clamp(2.4rem,4vw,3.6rem)}
+.case section h2 {font-size:clamp(2.2rem,3.7vw,3.3rem)}
 .case section p {font-size:1.2rem}
 .case section p+p,.case figure+p {margin-top:24px}
 
@@ -280,7 +279,6 @@ footer.wrap {justify-content:center;padding:34px 0;font-size:1rem}
   .intro h1 {font-size:12vw}
   .tools {grid-template-columns:1fr}
   .gallery li {flex-basis:68%}
-  .waves {height:34%;width:125%;left:-12.5%}
   .grid {gap:14px}
 
 
@@ -293,9 +291,8 @@ footer.wrap {justify-content:center;padding:34px 0;font-size:1rem}
   .intro {padding-bottom:0;margin-top:-72px}
 
   .intro .tagline {max-width:17em;padding:0 12px;font-size:1.04rem;text-wrap:balance}
-  .waves {height:26%;width:117%;left:-8.5%;opacity:.85;stroke-width:1.55}
   .scroll {gap:8px;bottom:26px}
-  .section h2 {font-size:clamp(1.9rem,8.5vw,2.7rem)}
+  .section h2 {font-size:clamp(1.75rem,7.8vw,2.5rem)}
   .grid,.degree,#skills .grid {grid-template-columns:1fr}
   .degree {gap:18px}
   .campus img {aspect-ratio:1.55}

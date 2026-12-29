@@ -105,8 +105,10 @@ def document(title, description, body, slug=''):
     <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/jetbrains-mono.woff2">
     <link rel="stylesheet" href="assets/style.css">
     <script defer src="assets/main.js"></script>
+    <script defer src="assets/particles.js"></script>
 </head>
 <body>
+<canvas id="particles" aria-hidden="true"></canvas>
 {navigation(not slug)}
 <main id="main">
 {body}
@@ -115,21 +117,10 @@ def document(title, description, body, slug=''):
 </body></html>""")
 
 
-def waves():
-    # Two independent families of cubic curves frame the scroll link.
-    lines = []
-    for i in range(34):
-        t = i / 33
-        lines.append(f'M-30 {55+t*215:.1f} C245 {45+t*340:.1f} 195 {524-t*470:.1f} 660 {432+t*115:.1f}')
-        lines.append(f'M1470 {12+t*277:.1f} C1165 {50+t*443:.1f} 1320 {475-t*485:.1f} 819 {430+t*92:.1f}')
-    return '<svg class="waves" viewBox="0 0 1440 390" preserveAspectRatio="none" aria-hidden="true"><path d="'+' '.join(lines)+'"/></svg>'
-
-
 def hero():
     first, last = name.split()
     return f"""
     <section class="hero" aria-labelledby="name">
-      {waves()}
       <div class="intro">
         <h1 id="name">{first} <i>{last}</i></h1>
         <p class="role"><span class="sr">{esc(DATA['subtitle'])}</span><span aria-hidden="true" id="typed">{esc(DATA['subtitle'])}</span></p>
@@ -256,18 +247,17 @@ def grid(items):
 def skills():
     cards = []
     for label, items in DATA['skills']:
-        concepts, tools = [], []
+        tools = []
         for item in items:
             logo_file = DATA['logos'].get(item)
             if logo_file:
                 mark = picture('assets/icons/' + logo_file, '')
                 tools.append(f'<li><span>{mark}</span>{esc(item)}</li>')
-            else:
-                concepts.append(item)
-        chips = tags(concepts) if concepts else ''
+        if not tools:
+            continue
         cards.append(f"""<article class="skill">
             <h3>{esc(label)}</h3>
-            {chips}<ul class="tools">{''.join(tools)}</ul>
+            <ul class="tools">{''.join(tools)}</ul>
         </article>""")
     return grid(cards)
 
